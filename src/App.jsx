@@ -160,7 +160,9 @@ function ProjectCarousel({ slides, title, href }) {
 const FAVICON_FRAMES = Array.from({ length: 26 }, (_, i) => `/M${i + 1}.png`)
 function App() {
   useEffect(() => {
-    let i = 0
+    let cancelled = false
+    let timerId = null
+
     const link =
       document.querySelector("link[rel='icon']") ||
       document.createElement('link')
@@ -168,14 +170,43 @@ function App() {
     link.type = 'image/png'
     if (!link.parentNode) document.head.appendChild(link)
 
-    const id = setInterval(() => {
-      i = (i + 1) % FAVICON_FRAMES.length
-      link.href = FAVICON_FRAMES[i]
-    }, 300)
+    const blobToDataUrl = (blob) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onloadend = () => resolve(reader.result)
+        reader.onerror = reject
+        reader.readAsDataURL(blob)
+      })
 
-    return () => clearInterval(id)
+    async function startFaviconLoop() {
+      try {
+        const dataUrls = await Promise.all(
+          FAVICON_FRAMES.map(async (url) => {
+            const res = await fetch(url)
+            if (!res.ok) throw new Error(`Failed to fetch ${url}`)
+            return blobToDataUrl(await res.blob())
+          })
+        )
+        if (cancelled || dataUrls.length === 0) return
+
+        let i = 0
+        link.href = dataUrls[0]
+        timerId = setInterval(() => {
+          i = (i + 1) % dataUrls.length
+          link.href = dataUrls[i]
+        }, 300)
+      } catch {
+        // Leave the static /M1.png fallback in place if loading fails
+      }
+    }
+
+    startFaviconLoop()
+
+    return () => {
+      cancelled = true
+      if (timerId !== null) clearInterval(timerId)
+    }
   }, [])
-
   return (
     <div className="page">
       <section className="hero">
