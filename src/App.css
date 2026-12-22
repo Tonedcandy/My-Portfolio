@@ -630,3 +630,79 @@ body {
     max-height: 54px;
   }
 }
+
+.about-award {
+  margin: 0.75rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.about-award a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-award-rank {
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.2s ease;
+}
+
+.about-award-arrow {
+  display: inline-block;
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.about-award a:hover,
+.about-award a:hover .about-award-rank {
+  color: #fff;
+}
+
+.about-award a:hover .about-award-arrow {
+  color: #fff;
+  transform: translate(1px, -1px);
+}
+
+.about-content {
+  align-self: flex-start;
+}
+
+.about-meta-row {
+  margin-bottom: 0.75rem;
+}
+
+.project-report {
+  align-self: flex-start;
+  margin: 0 1.25rem 1.25rem;
+  color: #aaa;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.report-pdf {
+  font-size: 0.75rem;
+  color: #888;
+  transition: color 0.2s ease;
+}
+
+.report-arrow {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: #888;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.project-report:is(:hover, :focus-visible),
+.project-report:is(:hover, :focus-visible) span {
+  color: #fff;
+}
+
+.project-report:is(:hover, :focus-visible) .report-arrow {
+  transform: translate(2px, -2px);
+}

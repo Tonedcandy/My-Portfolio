@@ -24,17 +24,18 @@ const PROJECTS = [
     href: 'https://apps.apple.com/us/app/adapting-waterfronts/id6762491247',
   },
   {
-    title: 'L-System Flora',
+    title: 'The Flower Thing™',
     description:
       'Gesture-controlled spatial installation procedurally generating plant growth and flower blooming via L-systems and MediaPipe hand tracking.',
     tags: ['TouchDesigner', 'MediaPipe', 'L-System'],
     video: tdVideo,
     href: 'https://github.com/Tonedcandy/CSC-500-Directed-Study',
+    report: '/reports/algorithmic-plant-generation-with-l-systems.pdf',
   },
   {
     title: 'Mapping Protestantism in the United States',
     description:
-      'Interactive data visualization suite translating complex datasets into accessible visual layouts for CSC 477.',
+      'An interactive exploration of the geographic distribution of Protestant denominations across the United States through maps and charts.',
     tags: ['React', 'TypeScript', 'Tailwind', 'SQL'],
     video: csc477,
     href: 'https://csc-477-final-proj.vercel.app/',
@@ -331,6 +332,18 @@ function App() {
                   ))}
                 </div>
               </a>
+              {project.report && (
+                <a
+                  href={project.report}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-report"
+                >
+                  The science behind it{' '}
+                  <span className="report-pdf">(PDF)</span>
+                  <span className="report-arrow" aria-hidden="true">↗</span>
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -376,9 +389,24 @@ function App() {
               <p className="about-desc">
                 Graduate researcher and student assistant focused on spatial computing, AR systems, interactive data visualization, and full-stack software engineering.
               </p>
+              <p className="about-award">
+                <a
+                  href="https://ceng.calpoly.edu/news/cal-poly-students-awarded-5000-fifth-annual-change-world-systems-thinking-challenge"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Change the World: The Systems Thinking Challenge"
+                >
+                  <span className="about-award-rank">1st Place ($5,000)</span>
+                  {' · Systems Thinking Challenge · May 2026'}
+                  <span className="about-award-arrow" aria-hidden="true">↗</span>
+                </a>
+              </p>
             </div>
+
           </div>
+
         </div>
+
       </section>
     </div>
   )
