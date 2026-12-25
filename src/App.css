@@ -706,3 +706,14 @@ body {
 .project-report:is(:hover, :focus-visible) .report-arrow {
   transform: translate(2px, -2px);
 }
+
+.project-tm {
+  font-size: 0.5em;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 0.1em;
+  opacity: 0.65;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}

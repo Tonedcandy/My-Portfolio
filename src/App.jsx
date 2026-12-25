@@ -24,7 +24,8 @@ const PROJECTS = [
     href: 'https://apps.apple.com/us/app/adapting-waterfronts/id6762491247',
   },
   {
-    title: 'The Flower Thing™',
+    title: 'The Flower Thing',
+    trademark: true,
     description:
       'Gesture-controlled spatial installation procedurally generating plant growth and flower blooming via L-systems and MediaPipe hand tracking.',
     tags: ['TouchDesigner', 'MediaPipe', 'L-System'],
@@ -322,7 +323,12 @@ function App() {
                 className="project-body"
               >
                 <div className="project-header">
-                  <h3>{project.title}</h3>
+                  <h3>
+                    {project.title}
+                    {project.trademark && (
+                      <sup className="project-tm" aria-hidden="true">TM</sup>
+                    )}
+                  </h3>
                   <span className="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <p>{project.description}</p>
@@ -352,7 +358,7 @@ function App() {
       <section id="about" className="about">
         <h2 className="about-heading">About</h2>
         <p className="about-intro">
-          I'm Monish Suresh. I build production data pipelines and automation systems that hold up at scale. Outside of data infrastructure, I make spatial AR apps, real-time visuals, and custom ESP32 hardware to push interfaces beyond standard screens. Currently researching indoor AR navigation for my thesis and open to software and data engineering roles.
+          I'm Monish Suresh. I spent four years building production ETL pipelines, data warehouses, and automation systems before coming back for my M.S. in Computer Science. When I'm not working on data infrastructure, I make iOS AR apps, generative visuals, and interactive data tools. Right now I'm researching indoor AR navigation for my thesis and open to full-time software and data engineering roles.
         </p>
 
         <div className="about-grid">
